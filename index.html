@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Be My Valentine 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: url("your-photo.jpg") no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Arial', sans-serif;
+    }
+
+    .container {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 30px 40px;
+      border-radius: 20px;
+      text-align: center;
+      color: white;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      font-size: 2.2rem;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #cccccc;
+      position: absolute;
+    }
+
+    .message {
+      font-size: 1.8rem;
+      display: none;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="box">
+    <h1>Almas, will you be my Valentine? 💕</h1>
+
+    <button id="yesBtn" onclick="yesClicked()">Yes ❤️</button>
+    <button id="noBtn" onmouseover="moveNo()">No 😅</button>
+
+    <div class="message" id="loveMessage">
+      💖 YAYYY!! 💖<br><br>
+      You just made me the happiest person ever.  
+      I promise to choose you, love you, and annoy you forever 😘🌹
+    </div>
+  </div>
+
+  <script>
+    let yesBtn = document.getElementById("yesBtn");
+    let noBtn = document.getElementById("noBtn");
+    let size = 18;
+
+    function moveNo() {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      size += 5;
+      yesBtn.style.fontSize = size + "px";
+      yesBtn.style.padding = "15px 35px";
+    }
+
+    function yesClicked() {
+      document.querySelector("h1").style.display = "none";
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+
+      document.getElementById("loveMessage").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
